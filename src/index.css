@@ -1,0 +1,159 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
+
+  /* Corporate + Aadishala Royal Cobalt Color Theme */
+  --color-brand-950: #001a57;
+  --color-brand-900: #002885;
+  --color-brand-800: #0034a3;
+  --color-brand-700: #0044cc;
+  --color-brand-600: #0a56e6;
+  --color-brand-500: #1e6bff;
+  --color-brand-100: #dbe8ff;
+  --color-brand-50: #eef4ff;
+
+  --color-surface-dark: #232830;
+  --color-surface-darker: #181c22;
+  --color-surface-light: #f4f6f9;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+  }
+}
+
+.btn-brand-gradient {
+  background: linear-gradient(135deg, #002885 0%, #0044cc 55%, #005eff 100%);
+  box-shadow: 0 6px 18px -4px rgba(0, 68, 204, 0.42);
+  transition: transform 0.18s ease, box-shadow 0.18s ease, filter 0.18s ease;
+}
+
+.btn-brand-gradient:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px -4px rgba(0, 68, 204, 0.52);
+  filter: brightness(1.06);
+}
+
+@keyframes fadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes gradientShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes float3D {
+  0%, 100% {
+    transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotateX(2deg) rotateY(-2deg);
+  }
+}
+
+.animate-hero-text {
+  animation: fadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-hero-text-delay-1 {
+  animation: fadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.14s both;
+}
+
+.animate-hero-text-delay-2 {
+  animation: fadeSlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+}
+
+.animate-gradient-text {
+  background: linear-gradient(90deg, #002885, #0044cc, #1e6bff, #0044cc, #002885);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientShimmer 5s ease infinite;
+}
+
+.animate-float-3d {
+  transform-style: preserve-3d;
+  animation: float3D 5.5s ease-in-out infinite;
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.45;
+    transform: scale(0.85) rotate(0deg);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.18) rotate(12deg);
+  }
+}
+
+@keyframes driftSlow {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  50% {
+    transform: translate(8px, -12px) rotate(8deg);
+  }
+}
+
+.animate-twinkle {
+  animation: twinkle 3.2s ease-in-out infinite;
+}
+
+.animate-twinkle-delay {
+  animation: twinkle 4s ease-in-out 1.2s infinite;
+}
+
+.animate-drift {
+  animation: driftSlow 6s ease-in-out infinite;
+}
+
+@keyframes studentBob {
+  0%, 100% {
+    transform: translateY(0px) rotate(-2deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(3deg);
+  }
+}
+
+@keyframes busCruise {
+  0%, 100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(-10px) translateY(-2px);
+  }
+}
+
+.animate-student-3d {
+  animation: studentBob 2.8s ease-in-out infinite;
+}
+
+.animate-bus-3d {
+  animation: busCruise 3.4s ease-in-out infinite;
+}
