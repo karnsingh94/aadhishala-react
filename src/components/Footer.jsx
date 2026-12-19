@@ -3,6 +3,13 @@ import { Phone, Mail, MapPin, Facebook, Twitter, Linkedin, Instagram, Building2,
 import { CONTACT_INFO, SOLUTIONS } from '../data/siteData';
 import { useModals } from '../context/ModalContext';
 
+const POLICY_LINKS = [
+  { label: 'Terms & Conditions', path: '/terms-and-conditions' },
+  { label: 'Privacy Policy', path: '/privacy-policy' },
+  { label: 'Refund Policy', path: '/refund-policy' },
+  { label: 'Cancellation Policy', path: '/cancellation-policy' },
+];
+
 export default function Footer() {
   const { openBookDemo } = useModals();
   const handleLoginClick = () => {
@@ -264,7 +271,7 @@ export default function Footer() {
       </div>
 
       {/* Bottom Wavy Deep-Navy Copyright Bar */}
-      <div className="relative bg-[#1B3168] pt-6 pb-5 text-center text-white">
+      <div className="relative bg-[#1B3168] pt-8 pb-6 text-white">
         <svg
           viewBox="0 0 1440 36"
           className="absolute -top-6 left-0 w-full h-7 block"
@@ -275,10 +282,28 @@ export default function Footer() {
             fill="#1B3168"
           />
         </svg>
-        <p className="relative z-10 text-xs sm:text-sm text-slate-200">
-          Copyright © {new Date().getFullYear()}{' '}
-          <span className="font-bold text-white">AADISHALA</span> All Rights Reserved.
-        </p>
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-col items-start gap-5 px-4 sm:px-6 md:flex-row md:items-center md:justify-between lg:px-8">
+          <p className="shrink-0 text-left text-xs text-slate-200 sm:text-sm">
+            Copyright © {new Date().getFullYear()}{' '}
+            <span className="font-bold text-white">AADISHALA</span> All Rights Reserved.
+          </p>
+
+          <nav
+            className="flex flex-wrap items-center justify-start gap-x-6 gap-y-3 md:justify-end"
+            aria-label="Legal policies"
+          >
+            {POLICY_LINKS.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                onClick={scrollTop}
+                className="text-sm font-semibold text-slate-200 transition-colors hover:text-white hover:underline hover:underline-offset-4"
+              >
+                {item.label}
+              </Link>
+            ))}
+          </nav>
+        </div>
       </div>
     </footer>
   );

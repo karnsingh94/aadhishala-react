@@ -10,6 +10,7 @@ import WhyUs from './pages/WhyUs';
 import Onboarding from './pages/Onboarding';
 import Reviews from './pages/Reviews';
 import ErpPanelPage from './pages/ErpPanelPage';
+import PolicyPage from './pages/PolicyPage';
 
 export default function App() {
   return (
@@ -28,6 +29,10 @@ export default function App() {
               <Route path="/why-us" element={<WhyUs />} />
               <Route path="/onboarding" element={<Onboarding />} />
               <Route path="/reviews" element={<Reviews />} />
+              <Route path="/terms-and-conditions" element={<PolicyPage policyKey="/terms-and-conditions" />} />
+              <Route path="/privacy-policy" element={<PolicyPage policyKey="/privacy-policy" />} />
+              <Route path="/refund-policy" element={<PolicyPage policyKey="/refund-policy" />} />
+              <Route path="/cancellation-policy" element={<PolicyPage policyKey="/cancellation-policy" />} />
             </Routes>
           </main>
           <Footer />
